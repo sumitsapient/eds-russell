@@ -1,0 +1,52 @@
+{
+  "variantName": "table",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Simple data table inside a long-form blog article body",
+    "description": "Plain bordered data table within the article column (~600px wide), small body text, bold header row, light horizontal rules between rows, left-aligned cells (including numeric values). Scrolls horizontally on narrow screens instead of overflowing."
+  },
+  "contentPattern": {
+    "description": "Rows of cells; the first row is the header row. Column and row counts vary per table (e.g. 3 rows x 4 columns: period label + U.S. Equities / U.S. Bonds / Balanced Portfolio, then Annualized Return and Annualized Volatility rows).",
+    "structure": "one block row per table row; one cell per column; first row = header (th) unless the no-header option is set",
+    "rows": [
+      [
+        "Header label",
+        "Column heading",
+        "Column heading",
+        "..."
+      ],
+      [
+        "Row label",
+        "Value",
+        "Value",
+        "..."
+      ]
+    ]
+  },
+  "options": [
+    {
+      "class": "striped",
+      "label": "Striped"
+    },
+    {
+      "class": "bordered",
+      "label": "Bordered"
+    },
+    {
+      "class": "no-header",
+      "label": "No Header"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Data tables in blog article bodies.",
+    "pagesUsing": [
+      "/us/blog/the-60-40-portfolio"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-01"
+  },
+  "reuseGuidance": "Use for any tabular data in article content. In Universal Editor add one Row item per table row and fill Column 1 to Column 8 as needed (up to 8 columns); columns left empty in every row are hidden. The first row renders as the header unless the No Header option is set.",
+  "sourceUrl": "https://russellinvestments.com/us/blog/the-60-40-portfolio"
+}

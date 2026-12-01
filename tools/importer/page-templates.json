@@ -535,6 +535,129 @@
           ]
         }
       ]
+    },
+    {
+      "name": "blog",
+      "urls": [
+        "https://russellinvestments.com/ca/blog/3-steps-to-becoming-a-trusted-and-sought-after-center-of-influence",
+        "https://russellinvestments.com/cn/blog/subjective-long-equity-strategies",
+        "https://russellinvestments.com/us/blog/1040-after-tax-wealth",
+        "https://russellinvestments.com/us/blog/bulls-vs-bears",
+        "https://russellinvestments.com/us/blog/california-state-taxes-investments",
+        "https://russellinvestments.com/us/blog/capital-gains-distributions",
+        "https://russellinvestments.com/us/blog/cross-currency-basis",
+        "https://russellinvestments.com/us/blog/divest-or-not",
+        "https://russellinvestments.com/us/blog/is-the-stock-bond-correlation-positive-or-negative",
+        "https://russellinvestments.com/us/blog/manager-styles-growth-value",
+        "https://russellinvestments.com/us/blog/new-york-state-taxes-investments",
+        "https://russellinvestments.com/us/blog/past-performance-no-guarantee-future-results",
+        "https://russellinvestments.com/us/blog/private-markets-responsible-investing",
+        "https://russellinvestments.com/us/blog/prospecting-ideas-financial-advisors",
+        "https://russellinvestments.com/us/blog/stock-market-us-recessions",
+        "https://russellinvestments.com/us/blog/tax-drag-seeing-is-believing",
+        "https://russellinvestments.com/us/blog/the-60-40-portfolio",
+        "https://russellinvestments.com/us/blog/trading-mistakes-holidays",
+        "https://russellinvestments.com/us/blog/you-cant-retire-on-a-benchmark"
+      ],
+      "representativeUrl": "https://russellinvestments.com/us/blog/california-state-taxes-investments",
+      "description": "Blog article pages (russellinvestments.com/{locale}/blog/{slug})",
+      "blocks": [
+        {
+          "name": "article-meta",
+          "instances": [
+            "#BlogPostHeader > div > div:first-child"
+          ]
+        },
+        {
+          "name": "tags-chips",
+          "instances": [
+            ".blog-tags-component .ga-tags"
+          ]
+        },
+        {
+          "name": "newsletter-signup",
+          "instances": [
+            ".blog-subscribe-component"
+          ]
+        },
+        {
+          "name": "table",
+          "instances": [
+            "#BlogPostBody table"
+          ]
+        },
+        {
+          "name": "cards-research",
+          "instances": [
+            "#BlogPostRelated .ga-related-content"
+          ]
+        }
+      ],
+      "urlPattern": "/*/blog/*",
+      "sections": [
+        {
+          "id": "rc2",
+          "name": "Blog post banner",
+          "selector": [
+            "#BlogPostBanner"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#BlogPostBanner .ga-nav a",
+            "#BlogPostBanner .ga-banner > img"
+          ]
+        },
+        {
+          "id": "rc3-aside",
+          "name": "Article sidebar",
+          "selector": [
+            "#BlogPostRoot .ga-aside",
+            ".ri-component-edge .ga-aside"
+          ],
+          "style": "article-aside",
+          "blocks": [
+            "article-meta",
+            "tags-chips",
+            "newsletter-signup"
+          ],
+          "defaultContent": [
+            ".ga-aside > h1",
+            ".blog-tags-component > div:first-child",
+            ".ga-aside .ga-connect",
+            ".ga-aside .blog-disclosures-component"
+          ]
+        },
+        {
+          "id": "rc3-body",
+          "name": "Article body",
+          "selector": [
+            "#BlogPostRoot .ga-article #BlogPostBody",
+            "#BlogPostBody"
+          ],
+          "style": "article-body",
+          "blocks": [
+            "table"
+          ],
+          "defaultContent": [
+            "#BlogPostBody"
+          ]
+        },
+        {
+          "id": "rc3-related",
+          "name": "Related content",
+          "selector": [
+            "#BlogPostRelated"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-research"
+          ],
+          "defaultContent": [
+            "#BlogPostRelated .ga-related-content p.delta"
+          ]
+        }
+      ]
     }
   ],
   "metadata": {

@@ -20,7 +20,15 @@
   },
   "options": [],
   "memberVariantIds": [],
-  "usage": "Related research / related articles row at the end of a blog article.",
+  "usage": {
+    "description": "Related research / related articles row at the end of a blog article.",
+    "pagesUsing": [
+      "/us/en/insights/blog-article",
+      "/us/blog/california-state-taxes-investments"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-01"
+  },
   "reuseGuidance": "Keep the section heading (e.g. 'Related research') as default content above the block. Author one row per card. Never put images in the text or author fields; use the card image and author photo fields. Visual language mirrors the Research tab of tabs-article-cards.",
   "sourceUrl": "figma:5878:1281"
 }

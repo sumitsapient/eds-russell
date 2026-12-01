@@ -28,7 +28,15 @@
     }
   ],
   "memberVariantIds": [],
-  "usage": "Byline row at the top of an insight/blog article body, directly under the hero.",
+  "usage": {
+    "description": "Byline row at the top of an insight/blog article body, directly under the hero.",
+    "pagesUsing": [
+      "/us/en/insights/blog-article",
+      "/us/blog/california-state-taxes-investments"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-01"
+  },
   "reuseGuidance": "Use once per article, directly below the article hero. Use the band option to paint the full-width light-grey band behind the row. Share buttons need no authoring.",
   "shareButtons": {
     "print": "button, calls window.print()",

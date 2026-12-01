@@ -106,13 +106,29 @@ export default function decorate(block) {
   const dates = document.createElement('div');
   dates.className = 'article-meta-dates';
 
+  // wrap the leading "Published:" / "Updated:" label so layouts can show the date alone
+  const wrapDateLabel = (line) => {
+    const first = line.firstChild;
+    if (!first || first.nodeType !== Node.TEXT_NODE) return;
+    const match = first.textContent.match(/^\s*(published|updated)\s*:?\s*/i);
+    if (!match) return;
+    const label = document.createElement('span');
+    label.className = 'article-meta-label';
+    const [prefix] = match;
+    label.textContent = prefix;
+    first.textContent = first.textContent.slice(prefix.length);
+    line.prepend(label);
+  };
+
   lines.forEach((line) => {
     const text = line.textContent.trim();
     if (/^published\b/i.test(text)) {
       line.classList.add('article-meta-published');
+      wrapDateLabel(line);
       dates.append(line);
     } else if (/^updated\b/i.test(text)) {
       line.classList.add('article-meta-updated');
+      wrapDateLabel(line);
       dates.append(line);
     } else {
       line.classList.add('article-meta-author');

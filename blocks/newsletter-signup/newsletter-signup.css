@@ -154,3 +154,69 @@
 .newsletter-signup .newsletter-signup-status:empty {
   display: none;
 }
+
+/* --- Blog post sidebar (russellinvestments.com/us/blog/*, .blog-subscribe-component) ---
+ * #000060 panel, 20px padding, bold uppercase "SUBSCRIBE", 38px email field,
+ * 18px radios, 46px blue pill button; joins the "Connect & follow us" panel below. */
+main:has(> .section.article-aside h1) .newsletter-signup-wrapper {
+  margin-top: 22px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup {
+  --newsletter-signup-bg: var(--navy, #000060);
+  --newsletter-signup-padding: 20px;
+  --newsletter-signup-input-border: #7d746e;
+  --newsletter-signup-input-color: #000;
+  --newsletter-signup-input-height: 38px;
+  --newsletter-signup-radio-size: 18px;
+
+  gap: 18px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-heading {
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25.2px;
+  letter-spacing: -0.56px;
+  text-transform: uppercase;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-form {
+  gap: 18px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-input {
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 16px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-options {
+  gap: 8px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-option {
+  gap: 9px;
+  font-size: 18px;
+  line-height: 25.2px;
+  letter-spacing: -0.56px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-radio:checked {
+  background: radial-gradient(circle, var(--newsletter-signup-color) 0 4px, transparent 4.5px);
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-button {
+  min-height: 46px;
+  padding: 7px 26px;
+  border: 2px solid var(--newsletter-signup-button-bg);
+  border-radius: 30px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+main:has(> .section.article-aside h1) .newsletter-signup .newsletter-signup-button:hover {
+  border-color: var(--newsletter-signup-button-bg-hover);
+}
