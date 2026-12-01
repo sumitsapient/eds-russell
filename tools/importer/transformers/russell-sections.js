@@ -14,6 +14,12 @@
  * AEM layout containers nest duplicate classes (e.g. .cmp-layout-container--white-bg
  * inside .cmp-layout-container--white-bg), so only the OUTERMOST match is used.
  *
+ * Blog template: rc2 (#BlogPostBanner, no style) -> rc3-aside (.ga-aside, "article-aside")
+ * -> rc3-body (#BlogPostBody, "article-body") -> rc3-related (#BlogPostRelated, no style).
+ * Aside and body are sibling columns (.ga-main > .ga-aside + .ga-article) and come out in that
+ * DOM order. rc3-related is skipped automatically when russell-cleanup.js (which runs first)
+ * removed an empty related list.
+ *
  * beforeTransform: insert <hr> breaks (marked with data-excat-section-id) while
  *                  parser target elements still exist.
  * afterTransform:  insert Section Metadata for styled sections, clean up markers.

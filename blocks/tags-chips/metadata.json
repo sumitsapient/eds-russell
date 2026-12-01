@@ -20,10 +20,11 @@
   "usage": {
     "description": "Article sidebar topic tags.",
     "pagesUsing": [
-      "/us/en/insights/blog-article"
+      "/us/en/insights/blog-article",
+      "/us/blog/california-state-taxes-investments"
     ],
-    "reuseCount": 1,
-    "lastUsed": "2026-10-19"
+    "reuseCount": 2,
+    "lastUsed": "2026-12-01"
   },
   "reuseGuidance": "Use for short lists of topic labels. Linked tags render as interactive chips with a hover state; unlinked tags are static.",
   "sourceUrl": "figma:66RO6MCqlbGMo3YXvtFRpE/5878:1203"

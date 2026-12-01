@@ -1,0 +1,74 @@
+/*
+ * table
+ * Source: russellinvestments.com/us/blog/the-60-40-portfolio (#BlogPostBody table):
+ * grey #f2f2f2 rows, white 1px cell borders, 8px cell padding, 16px/22.4px black text,
+ * header row in bold, 40px space below.
+ */
+
+.table.block {
+  --table-row-bg: #f2f2f2;
+  --table-border: var(--white, #fff);
+  --table-text: #000;
+
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table.block:focus-visible {
+  outline: 2px solid var(--blue, #165eda);
+  outline-offset: 2px;
+}
+
+.table.block table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--table-text);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 22.4px;
+  letter-spacing: -0.56px;
+}
+
+.table.block table tr {
+  background-color: var(--table-row-bg);
+}
+
+.table.block table th,
+.table.block table td {
+  padding: 8px;
+  border: 1px solid var(--table-border);
+  color: var(--table-text);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table.block table th {
+  font-weight: 700;
+}
+
+.table.block table th p,
+.table.block table td p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* striped option: alternate white rows */
+.table.block.striped table tbody tr:nth-child(even) {
+  background-color: var(--white, #fff);
+}
+
+/* bordered option: visible grey grid */
+.table.block.bordered table th,
+.table.block.bordered table td {
+  border-color: var(--border-color, #c7cbd9);
+}
+
+/* no header option: first row is a regular data row */
+.table.block.no-header table tbody tr:first-child td {
+  font-weight: 400;
+}

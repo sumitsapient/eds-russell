@@ -27,3 +27,7 @@ stylelint.config*
 .env.*
 *.pem
 *.key
+dist/
+catalog/
+migration-work/
+poc-business-case.pdf
