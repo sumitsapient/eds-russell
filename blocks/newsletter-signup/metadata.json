@@ -29,10 +29,11 @@
   "usage": {
     "description": "Article sidebar newsletter call to action.",
     "pagesUsing": [
-      "/us/en/insights/blog-article"
+      "/us/en/insights/blog-article",
+      "/us/blog/california-state-taxes-investments"
     ],
-    "reuseCount": 1,
-    "lastUsed": "2026-10-19"
+    "reuseCount": 2,
+    "lastUsed": "2026-12-01"
   },
   "reuseGuidance": "Visual-only sign-up: submitting validates the email, prevents the request and shows an inline status message. Not the Forms add-on `form` block; replace or wire up when a subscription backend exists. Empty fields fall back to the Figma copy.",
   "sourceUrl": "figma:66RO6MCqlbGMo3YXvtFRpE/5878:1218"

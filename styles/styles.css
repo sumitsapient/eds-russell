@@ -104,7 +104,7 @@ p {
 
 /* eyebrow / pretitle: short uppercase label above a heading */
 .eyebrow,
-main .default-content-wrapper > p:first-child:has(+ h2) {
+main .default-content-wrapper p.eyebrow {
   font-family: var(--heading-font-family);
   font-size: var(--eyebrow-font-size);
   font-weight: 500;
@@ -125,12 +125,13 @@ main .default-content-wrapper p.button-wrapper {
   margin-bottom: 0;
 }
 
-main .default-content-wrapper p.button-wrapper + p.button-wrapper {
+main .default-content-wrapper p.button-wrapper.button-wrapper-stacked {
   margin-top: 0;
 }
 
 /* section heading: space before the block that follows */
-main .section > .default-content-wrapper > h2:last-child {
+main .section > .default-content-wrapper > h2:last-child,
+main .section > .default-content-wrapper > .prosemirror-editor:last-child h2 {
   margin-bottom: 0;
 }
 
@@ -156,7 +157,8 @@ blockquote {
   line-height: 1.4;
 }
 
-blockquote p:last-child {
+blockquote p:last-child,
+blockquote .prosemirror-editor:last-child p {
   margin-bottom: 0;
 }
 
@@ -249,7 +251,8 @@ main p.button-wrapper {
   margin: 0 var(--gap-md) 0 0;
 }
 
-main p.button-wrapper:last-child {
+main p.button-wrapper:last-child,
+main .prosemirror-editor:last-child p.button-wrapper {
   margin-right: 0;
 }
 
@@ -539,14 +542,16 @@ main > .section.jump-links .default-content-wrapper a[aria-current] {
 
 /* page title: a default-content H1 (Russell title "kilo" + accent) — fluid 40.24px @390 ->
    57.04px @1440 with a short orange rule (11.9vw x 2.5px) 8px below the text */
-main .default-content-wrapper > h1 {
+main .default-content-wrapper > h1,
+main .default-content-wrapper .prosemirror-editor h1 {
   margin-bottom: 11px;
   color: var(--navy-deep);
   font-size: clamp(40.24px, 34px + 1.6vw, 57.04px);
   line-height: 1.2;
 }
 
-main .default-content-wrapper > h1::after {
+main .default-content-wrapper > h1::after,
+main .default-content-wrapper .prosemirror-editor h1::after {
   content: '';
   display: block;
   width: 11.9vw;
@@ -593,7 +598,7 @@ main > .section.full-width > div {
 
 /* lead: the paragraph right after the section heading is lead text (Russell .cmp-text--gamma,
    19.24px @390 -> 23.44px @1440, heading font) */
-main > .section.lead .default-content-wrapper > h2 + p {
+main > .section.lead .default-content-wrapper p.content-lead {
   margin-bottom: 21px;
   color: var(--navy-deep);
   font-family: var(--heading-font-family);
@@ -613,7 +618,7 @@ main > .section.stack .button-group a.button {
 }
 
 /* disclaimer footnotes: italic-only paragraphs after a button group (Russell .cmp-text--footer) */
-main .default-content-wrapper > .button-group ~ p:has(> em:only-child) {
+main .default-content-wrapper p.content-footnote {
   margin: 20px 0 0;
   font-size: 14px;
   line-height: 1.4;
@@ -626,7 +631,8 @@ main > .section.intro {
   padding: var(--gap-3xl) 0;
 }
 
-main > .section.intro .default-content-wrapper > p {
+main > .section.intro .default-content-wrapper > p,
+main > .section.intro .default-content-wrapper .prosemirror-editor p {
   max-width: min(60vw, 880px);
   margin: 0 0 21px;
   color: var(--navy-deep);
@@ -636,13 +642,15 @@ main > .section.intro .default-content-wrapper > p {
   line-height: 1.4;
 }
 
-main > .section.intro .default-content-wrapper > p:first-child {
+main > .section.intro .default-content-wrapper > p:first-child,
+main > .section.intro .default-content-wrapper > .prosemirror-editor:first-child p {
   font-size: clamp(40px, 34px + 1.6vw, 57.04px);
   font-weight: 500;
   line-height: 1.4;
 }
 
-main > .section.intro .default-content-wrapper > p:last-child {
+main > .section.intro .default-content-wrapper > p:last-child,
+main > .section.intro .default-content-wrapper > .prosemirror-editor:last-child p {
   margin-bottom: 0;
 }
 
@@ -668,7 +676,8 @@ main > .section.disclosures p {
   line-height: normal;
 }
 
-main > .section.disclosures p:last-child {
+main > .section.disclosures p:last-child,
+main > .section.disclosures .prosemirror-editor:last-child p {
   margin-bottom: 0;
 }
 
@@ -721,7 +730,8 @@ main > .section.article-body .default-content-wrapper h2 {
   line-height: 1.2;
 }
 
-main > .section.article-body .default-content-wrapper h2:first-child {
+main > .section.article-body .default-content-wrapper h2:first-child,
+main > .section.article-body .default-content-wrapper .prosemirror-editor:first-child h2 {
   margin-top: 0;
 }
 
@@ -832,6 +842,276 @@ main > .section.article-body > .article-meta-wrapper + .callout-takeaways-wrappe
 
   main:has(> .section.article-aside) > .section.article-aside > [class$="-wrapper"] + [class$="-wrapper"] {
     margin-top: 40px;
+  }
+}
+
+/* --- BLOG POSTS (template "blog": russellinvestments.com/{locale}/blog/{slug}) ---
+ * Identified by the page title (h1) authored in the article-aside section; the older
+ * article draft keeps its h1 in a hero block, so none of these rules apply to it.
+ * Source (1440px): navy back-link strip + 270px banner photo, then a white panel that
+ * overlaps the photo by 40px and holds a 286px sidebar and a 583px body 95px apart. */
+
+/* banner: "Back to Russell Research" strip + full-bleed photo */
+main:has(> .section.article-aside h1) > .section:first-child {
+  padding: 0;
+}
+
+main:has(> .section.article-aside h1) > .section:first-child > .default-content-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+main:has(> .section.article-aside h1) > .section:first-child p {
+  margin: 0;
+}
+
+main:has(> .section.article-aside h1) > .section:first-child p:has(> a:only-child) {
+  padding: 17px max(20px, calc((100% - 964px) / 2));
+  background-color: var(--navy);
+}
+
+main:has(> .section.article-aside h1) > .section:first-child p > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  color: var(--white);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25.2px;
+  letter-spacing: -0.56px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+main:has(> .section.article-aside h1) > .section:first-child p > a:only-child::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  margin: 0 17px 0 7px;
+  border-bottom: 3px solid currentcolor;
+  border-left: 3px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+main:has(> .section.article-aside h1) > .section:first-child p > a:only-child:hover {
+  text-decoration: underline;
+}
+
+main:has(> .section.article-aside h1) > .section:first-child picture img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 50vw, 270px);
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* sidebar + body copy: black body text on white (source), title first on mobile */
+main:has(> .section.article-aside h1) > .section:is(.article-aside, .article-body) {
+  color: #000;
+  font-size: 18px;
+  letter-spacing: -0.56px;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside {
+  padding-bottom: 0;
+}
+
+/* stacked (below 1200px): keep the sidebar and the copy at a readable width */
+main:has(> .section.article-aside h1) > .section:is(.article-aside, .article-body) > div {
+  max-width: var(--container-narrow-max-width);
+}
+
+main:has(> .section.article-aside h1) > .section:is(.article-aside, .article-body) .default-content-wrapper :is(p, li) {
+  color: #000;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper h1::after {
+  content: none;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside h1 {
+  margin: 0 0 38px;
+  color: var(--navy-deep);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside > [class$="-wrapper"] + [class$="-wrapper"] {
+  margin-top: 0;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 23.4px;
+  letter-spacing: -0.63px;
+}
+
+/* "Find other posts with these tags:" */
+main:has(> .section.article-aside h1) > .section.article-aside > .article-meta-wrapper + .default-content-wrapper p {
+  margin: 30px 0 5px;
+  line-height: 25.2px;
+  letter-spacing: -0.56px;
+}
+
+/* "Connect & follow us": <h2> label + one paragraph of links on the navy panel under
+ * the subscribe form (each is one element, so the panel also holds up in the editor) */
+main:has(> .section.article-aside h1) > .section.article-aside > .tags-chips-wrapper + .default-content-wrapper {
+  margin-top: 22px;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper h2 {
+  margin: 0;
+  padding: 20px 20px 18px;
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23.4px;
+  letter-spacing: -0.63px;
+  text-transform: uppercase;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper p:has(> a ~ a) {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 30px;
+  padding: 0 12px 6px;
+  background-color: var(--navy);
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper p:has(> a ~ a) a {
+  display: inline-block;
+  padding: 14px 8px;
+  border-radius: 72px;
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper p:has(> a ~ a) a:hover {
+  text-decoration: underline;
+}
+
+main:has(> .section.article-aside h1) > .section.article-aside .default-content-wrapper p:has(> a ~ a) a:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -4px;
+}
+
+/* disclosures small print straight after the tags on pages without the panel */
+main:has(> .section.article-aside h1) > .section.article-aside > .default-content-wrapper:last-child:not(:has(h2)) {
+  margin-top: 30px;
+}
+
+/* article body copy */
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 23.4px;
+  letter-spacing: -0.63px;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper li {
+  font-size: 18px;
+  line-height: 25.2px;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper :is(ul, ol) {
+  margin: 16px 0;
+  padding-left: 21px;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper li + li {
+  margin-top: 0;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper h2 {
+  margin: 0 0 11px;
+  color: var(--navy-deep);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper a:any-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper a:any-link:hover {
+  text-decoration: underline;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper img {
+  max-width: 100%;
+  height: auto;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body > [class$="-wrapper"] + [class$="-wrapper"] {
+  margin-top: 0;
+}
+
+main:has(> .section.article-aside h1) > .section.article-body > .table-wrapper {
+  margin-bottom: 40px;
+}
+
+@media (width >= 900px) {
+  main:has(> .section.article-aside h1) > .section.article-aside h1 {
+    font-size: 44px;
+    line-height: 52.8px;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper h2 {
+    font-size: 29.7px;
+    line-height: 35.6px;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-body .default-content-wrapper :is(p, li) {
+    font-size: 18px;
+  }
+}
+
+/* desktop: white panel (sidebar | body) overlapping the banner photo by 40px */
+@media (width >= 1200px) {
+  main:has(> .section.article-aside h1) {
+    grid-template-columns: minmax(40px, 1fr) minmax(0, 286px) minmax(0, 678px) minmax(40px, 1fr);
+    column-gap: 0;
+  }
+
+  main:has(> .section.article-aside h1) > .section:is(.article-aside, .article-body) {
+    position: relative;
+    z-index: 1;
+    margin-top: -40px;
+    padding-top: 40px;
+    padding-bottom: var(--gap-3xl);
+    background-color: var(--white);
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-aside {
+    margin-left: -40px;
+    padding-left: 40px;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-body {
+    margin-right: -40px;
+    padding-right: 40px;
+    padding-left: 95px;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-aside > div:not(.toc-article-wrapper) {
+    padding-right: 0;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-aside > [class$="-wrapper"] + [class$="-wrapper"] {
+    margin-top: 0;
+  }
+
+  main:has(> .section.article-aside h1) > .section.article-aside > .tags-chips-wrapper + .default-content-wrapper {
+    margin-top: 22px;
   }
 }
 

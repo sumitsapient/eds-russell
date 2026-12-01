@@ -222,9 +222,125 @@ function convertDefaultButtons(element, document) {
   });
 }
 
+/*
+ * BLOG POSTS (template "blog", React app rendered into div#BlogPostRoot.ga-blog-post)
+ * Only runs when #BlogPostRoot exists, so the AEM Sites templates are unaffected.
+ * Selectors come from migration-work/cleaned.html and catalog/.pages/*_blog_* /page.html:
+ *  - chrome: header#Navigation2021Root, #ForcedAudienceAlertsContainer, off-site link modal,
+ *    Coveo context + hidden clicker, #PrintOnlyDisclosures (print duplicate of the aside disclosures)
+ *  - share widgets: #BlogPostBodyShare / .ga-share (LinkedIn / mail / print buttons)
+ *  - Eloqua newsletter form internals: hidden inputs + honeypot row (#elq-FormLastRow)
+ *  - print-only duplicates (class *printOnly*) EXCEPT the banner image
+ *    (#BlogPostBanner .ga-banner > img.Component-printOnly-2): it is the only <img> of the banner,
+ *    the visible banner is a CSS background on the sibling div.Component-root-7, which is dropped.
+ *  - banner "Back to Russell Research" link (.ga-nav a, icon span + label span) -> <p><a>label</a></p>
+ *  - "Connect & follow us" icon buttons (.ga-connect a) -> one <p><a>Network</a></p> per link
+ *  - empty related list ("Sorry, there are no posts available.") -> #BlogPostRelated removed
+ */
+const SOCIAL_NETWORKS = [
+  { re: /youtube/i, label: 'YouTube' },
+  { re: /linkedin/i, label: 'LinkedIn' },
+  { re: /podcast/i, label: 'Podcast' },
+  { re: /twitter|x-social/i, label: 'X' },
+  { re: /facebook/i, label: 'Facebook' },
+  { re: /instagram/i, label: 'Instagram' },
+];
+
+function socialLabel(a) {
+  const hints = [
+    ...[...a.querySelectorAll('[class*="icon-"]')].map((el) => el.getAttribute('class') || ''),
+    a.getAttribute('aria-label') || '',
+    a.getAttribute('href') || '',
+  ];
+  for (let i = 0; i < hints.length; i += 1) {
+    const match = SOCIAL_NETWORKS.find((n) => n.re.test(hints[i]));
+    if (match) return match.label;
+  }
+  const aria = normalizeText(a.getAttribute('aria-label'));
+  return aria ? aria.split(' ')[0] : normalizeText(a.textContent);
+}
+
+function cleanupBlogPost(element, document) {
+  const root = element.querySelector('#BlogPostRoot');
+  if (!root) return;
+
+  // Blog chrome not covered by the generic AEM Sites cleanup.
+  WebImporter.DOMUtils.remove(element, [
+    '#Navigation2021Root',
+    '#ForcedAudienceAlertsContainer',
+    '#OffSiteLinkDisclaimer',
+    '#OffSiteLinkModalBackground',
+    '#hidden_clicker',
+    '.CoveoForSitecoreContext',
+    '#PrintOnlyDisclosures',
+    '#BlogPostBodyShare',
+    '.ga-share',
+    'input[type="hidden"]',
+    '#elq-FormLastRow',
+  ]);
+
+  // Print-only duplicates, keeping the banner image.
+  const bannerImg = element.querySelector('#BlogPostBanner .ga-banner > img');
+  element.querySelectorAll('[class*="printOnly"]').forEach((el) => {
+    if (el !== bannerImg && el.isConnected) el.remove();
+  });
+
+  // Banner: drop the CSS-background div (and any image other than the banner image),
+  // turn "Back to Russell Research" into a plain paragraph link.
+  const banner = element.querySelector('#BlogPostBanner');
+  if (banner) {
+    banner.querySelectorAll('img').forEach((img) => { if (img !== bannerImg) img.remove(); });
+    banner.querySelectorAll('.ga-banner > div:not(.ga-nav)').forEach((div) => {
+      if (!div.querySelector('a[href], h1, h2, h3, p')) div.remove();
+    });
+    banner.querySelectorAll('.ga-nav').forEach((nav) => {
+      const a = nav.querySelector('a[href]');
+      if (!a) { nav.remove(); return; }
+      const label = a.querySelector('[class*="label"]');
+      const link = document.createElement('a');
+      link.setAttribute('href', a.getAttribute('href'));
+      link.textContent = normalizeText((label || a).textContent);
+      const p = document.createElement('p');
+      p.append(link);
+      // the link strip sits above the banner photo on the source: author it first
+      const host = nav.parentElement;
+      nav.remove();
+      host.prepend(p);
+    });
+  }
+
+  // "Connect & follow us": label -> <h2>, icon-only buttons -> one paragraph of text links
+  // named after the network (one element each, so the panel is styleable in the editor too).
+  element.querySelectorAll('.ga-connect').forEach((connect) => {
+    const links = [...connect.querySelectorAll('a[href]')];
+    if (!links.length) return;
+    const p = document.createElement('p');
+    links.forEach((a, i) => {
+      const link = document.createElement('a');
+      link.setAttribute('href', a.getAttribute('href'));
+      link.textContent = socialLabel(a);
+      if (i) p.append(' ');
+      p.append(link);
+    });
+    const label = [...connect.querySelectorAll('p, div')]
+      .find((el) => !el.querySelector('a') && normalizeText(el.textContent));
+    const heading = document.createElement('h2');
+    heading.textContent = label ? normalizeText(label.textContent) : 'Connect & follow us';
+    connect.replaceChildren(heading, p);
+  });
+
+  // Related content: drop the whole area when it has no post items.
+  element.querySelectorAll('#BlogPostRelated').forEach((related) => {
+    if (!related.querySelector('a[href]')) related.remove();
+  });
+}
+
 export default function transform(hookName, element, payload) {
   if (hookName === TransformHook.beforeTransform) {
     const document = (payload && payload.document) || element.ownerDocument;
+
+    // Blog posts only (guarded by #BlogPostRoot).
+    cleanupBlogPost(element, document);
 
     // 0. Page-specific disclosures (below the source footer) -> normalized div.footerdisclosures
     //    at the end of the page; the 7 site-wide paragraphs are dropped (they live in the footer).
