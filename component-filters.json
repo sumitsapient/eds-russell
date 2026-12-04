@@ -31,7 +31,8 @@
       "cards-research",
       "accordion-faq",
       "alert-banner",
-      "columns-overlay"
+      "columns-overlay",
+      "table"
     ]
   },
   {
@@ -179,6 +180,12 @@
     "id": "related-blogs",
     "components": [
       "related-blog"
+    ]
+  },
+  {
+    "id": "table",
+    "components": [
+      "table-row"
     ]
   },
   {

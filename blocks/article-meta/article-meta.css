@@ -138,6 +138,108 @@
   }
 }
 
+/* --- Blog post sidebar (russellinvestments.com/us/blog/*, #BlogPostHeader) ---
+ * One-line byline "July 21, 2022 | by Rob Kuharic" (italic date, bold blue author),
+ * then LinkedIn / email / print as plain 24px dark icons (54px targets).
+ */
+.section.article-aside .article-meta:not(.band) {
+  display: block;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  line-height: 25.2px;
+  letter-spacing: -0.56px;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-info {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 0;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-dates {
+  order: -1;
+  flex-direction: row;
+  gap: 0;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-dates::after {
+  content: '\00a0|\00a0';
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-published,
+.section.article-aside .article-meta:not(.band) .article-meta-updated {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-updated::before {
+  content: '\00a0·\00a0';
+}
+
+/* source shows the date alone: keep "Published:" for screen readers only */
+.section.article-aside .article-meta:not(.band) .article-meta-published .article-meta-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-authors {
+  flex-flow: row wrap;
+  gap: 0;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-authors::before {
+  content: 'by\00a0';
+  font-style: italic;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-author {
+  font-weight: 700;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-author + .article-meta-author::before {
+  content: ',\00a0';
+  color: #000;
+  font-weight: 400;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share {
+  gap: 0;
+  margin: 7px 0 0 -14px;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share li:has(.article-meta-share-linkedin) {
+  order: -2;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share li:has(.article-meta-share-email) {
+  order: -1;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share-button {
+  width: 54px;
+  height: 57px;
+  border: 1px solid transparent;
+  border-radius: 56px;
+  background-color: transparent;
+  color: var(--navy-dark);
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.section.article-aside .article-meta:not(.band) .article-meta-share-button:hover {
+  border-color: transparent;
+  background-color: var(--gray-light);
+  color: var(--navy-dark);
+}
+
 @media print {
   .article-meta .article-meta-share {
     display: none;

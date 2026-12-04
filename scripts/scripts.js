@@ -121,6 +121,10 @@ function buildHeroBlock(main) {
     if (h1.closest('div[class]') || picture.closest('div[class]')) {
       return; // Don't create a duplicate hero block
     }
+    // Only combine a picture and h1 authored in the same section (blog posts keep the banner
+    // photo in its own section and the h1 in the article sidebar section).
+    const sectionOf = (el) => [...main.children].find((section) => section.contains(el));
+    if (sectionOf(h1) !== sectionOf(picture)) return;
     const section = document.createElement('div');
     section.append(buildBlock('hero', { elems: [picture, h1] }));
     main.prepend(section);
@@ -385,6 +389,37 @@ function decorateJumpLinks(main) {
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
+/**
+ * Tags default-content paragraphs whose role depends on their neighbours, so CSS can style them
+ * by class: the Universal Editor / quick-edit canvas wraps each paragraph separately, which
+ * breaks sibling selectors (`h2 + p`).
+ * @param {Element} main The container element
+ */
+function decorateContentRoles(main) {
+  main.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
+    const children = [...wrapper.children];
+    children.forEach((el, i) => {
+      if (el.tagName !== 'P') return;
+      const prev = children[i - 1];
+      const next = children[i + 1];
+      // eyebrow / pretitle: first paragraph directly above a heading
+      if (i === 0 && next?.tagName === 'H2') el.classList.add('eyebrow');
+      // lead text: the paragraph right after the section heading in "lead" sections
+      if (prev?.tagName === 'H2' && wrapper.closest('.section.lead')) el.classList.add('content-lead');
+      // disclaimer footnotes: italic-only paragraphs after a button group
+      if (children.slice(0, i).some((c) => c.classList.contains('button-group'))
+        && el.children.length === 1 && el.firstElementChild.tagName === 'EM'
+        && el.textContent.trim() === el.firstElementChild.textContent.trim()) {
+        el.classList.add('content-footnote');
+      }
+    });
+  });
+  // consecutive stand-alone buttons (also inside .button-group)
+  main.querySelectorAll('.default-content-wrapper p.button-wrapper').forEach((p) => {
+    if (p.previousElementSibling?.matches('p.button-wrapper')) p.classList.add('button-wrapper-stacked');
+  });
+}
+
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
@@ -393,6 +428,7 @@ export function decorateMain(main) {
   decorateButtons(main);
   decorateButtonVariants(main);
   decorateJumpLinks(main);
+  decorateContentRoles(main);
 
   // Tag pills: first <p> in dark/accent sections (eyebrow labels)
   main.querySelectorAll(':scope > .section.dark > div > p:first-child, :scope > .section.accent > div > p:first-child').forEach((p) => {

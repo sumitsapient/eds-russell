@@ -126,7 +126,8 @@
         "cards-research",
         "accordion-faq",
         "alert-banner",
-        "columns-overlay"
+        "columns-overlay",
+        "table"
       ]
     }
   ]
