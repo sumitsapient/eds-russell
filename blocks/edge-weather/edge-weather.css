@@ -1,0 +1,19 @@
+.edge-weather {
+  padding: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+}
+
+.edge-weather .edge-weather-message {
+  margin: 0;
+}
+
+.edge-weather.edge-weather-error .edge-weather-message {
+  color: #b00020;
+}
+
+@media (width >= 900px) {
+  .edge-weather {
+    padding: 24px;
+  }
+}

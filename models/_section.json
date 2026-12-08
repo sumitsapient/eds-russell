@@ -127,7 +127,8 @@
         "accordion-faq",
         "alert-banner",
         "columns-overlay",
-        "table"
+        "table",
+        "edge-weather"
       ]
     }
   ]
