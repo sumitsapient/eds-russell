@@ -825,7 +825,7 @@
         "name": "endpoint",
         "label": "Edge Function URL",
         "valueType": "string",
-        "value": "http://127.0.0.1:7676/weather"
+        "value": "/api/weather"
       }
     ]
   },

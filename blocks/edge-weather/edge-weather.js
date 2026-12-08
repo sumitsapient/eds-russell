@@ -1,18 +1,22 @@
-const DEFAULT_ENDPOINT = 'http://127.0.0.1:7676/weather';
+const DEFAULT_ENDPOINT = '/api/weather';
+const LOCAL_EDGE_FUNCTION = 'http://127.0.0.1:7676';
 
 /**
  * Edge Weather block.
  *
  * <div class="edge-weather block">
- *   <div><div>https://edge-function-host/weather</div></div>   <- optional endpoint
+ *   <div><div>/api/weather</div></div>   <- optional endpoint (default /api/weather)
  * </div>
  *
  * @param {Element} block The edge-weather block element
  */
 export default async function decorate(block) {
-  const endpoint = block.querySelector('a')?.href
+  const configured = block.querySelector('a')?.getAttribute('href')
     || block.textContent.trim()
     || DEFAULT_ENDPOINT;
+  // Relative paths are served by the CDN; locally they go to the local edge function server
+  const isLocal = window.location.hostname === 'localhost';
+  const endpoint = isLocal && configured.startsWith('/') ? `${LOCAL_EDGE_FUNCTION}${configured}` : configured;
 
   block.textContent = '';
   const message = document.createElement('p');
